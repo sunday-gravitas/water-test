@@ -47,7 +47,9 @@ const fail = (msg) => {
 if (!CLIENT_ID || !CLIENT_SECRET || !REFRESH_TOKEN) {
   fail("missing GDRIVE_CLIENT_ID / GDRIVE_CLIENT_SECRET / GDRIVE_REFRESH_TOKEN (set env vars or create .env from .env.example)");
 }
-if (!fs.existsSync(FILE)) fail(`${path.relative(ROOT, FILE)} not found — run "npm run render:video" first`);
+if (!fs.existsSync(FILE)) {
+  if (!process.argv.includes("--dry-run")) fail(`${path.relative(ROOT, FILE)} not found — run "npm run render:video" first`);
+}
 
 const quote = (s) => `'${String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'")}'`;
 
@@ -124,11 +126,17 @@ async function uploadFile(token, existing, folderId) {
 }
 
 async function main() {
+  const dryRun = process.argv.includes("--dry-run");
   console.log(`[upload_to_gdrive] refreshing access token…`);
   const token = await refreshToken();
 
   let folder = await findFolder(token);
   if (!folder) {
+    if (dryRun) {
+      console.log(`[upload_to_gdrive] (dry run) folder "${FOLDER_NAME}" not found — it would be created in Drive root`);
+      console.log("[upload_to_gdrive] DRY RUN OK: credentials valid");
+      return;
+    }
     console.log(`[upload_to_gdrive] folder "${FOLDER_NAME}" not found — creating in Drive root…`);
     folder = await createFolder(token);
     console.log(`[upload_to_gdrive] created folder id=${folder.id}`);
@@ -138,6 +146,11 @@ async function main() {
   const folderUrl = `https://drive.google.com/drive/folders/${folder.id}`;
 
   const existing = await findFileIn(token, folder.id, path.basename(FILE));
+  if (dryRun) {
+    console.log(`[upload_to_gdrive] (dry run) ${existing ? `a file named ${path.basename(FILE)} already exists (id=${existing.id}) and would be overwritten` : `no file named ${path.basename(FILE)} in the folder yet`}`);
+    console.log(`[upload_to_gdrive] DRY RUN OK: ${folderUrl}`);
+    return;
+  }
   const size = fs.statSync(FILE).size;
   console.log(`[upload_to_gdrive] ${existing ? `updating existing file id=${existing.id}` : "uploading new file"} (${(size / 1048576).toFixed(2)} MB)…`);
   const uploaded = await uploadFile(token, existing, folder.id);
