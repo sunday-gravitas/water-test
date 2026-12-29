@@ -1,0 +1,34 @@
+{
+  "name": "bapon-diffusion-explainer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JSON-driven 2D Bengali science explainer (Remotion + SVG) — ব্যাপন / Diffusion pilot lesson",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "analyze:audio": "node scripts/analyze_audio.mjs",
+    "verify:frames": "node scripts/verify_keyframes.mjs",
+    "render:video": "remotion render BaponVideo out/bapon_diffusion_1080p.mp4 --codec=h264 --pixel-format=yuv420p --crf=18 --audio-codec=aac --concurrency=2 --timeout=120000",
+    "verify:render": "node scripts/verify_render.mjs",
+    "upload:gdrive": "node scripts/upload_to_gdrive.mjs",
+    "pipeline": "npm run analyze:audio && npm run verify:frames && npm run render:video && npm run verify:render && npm run upload:gdrive"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.552",
+    "@remotion/cli": "4.0.552",
+    "@remotion/google-fonts": "4.0.552",
+    "@remotion/renderer": "4.0.552",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "remotion": "4.0.552"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "typescript": "^5.8.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

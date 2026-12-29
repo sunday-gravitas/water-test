@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Rendered output (MP4s, QA keyframes) — never commit media renders
+out/
+
+# Secrets — NEVER commit (.env holds GDRIVE_* credentials locally; use Codespaces Secrets in CI)
+.env
+.env.*
+!.env.example
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
