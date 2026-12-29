@@ -1,0 +1,79 @@
+{
+  "title": "ওহমের সূত্র (V = IR): ভোল্টেজ, কারেন্ট আর রোধের লড়াই!",
+  "audioFile": "public/audio/ohm_audio.wav",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "tailPadSec": 1.2,
+  "_note": "Warm Test #2 baseline storyboard (seconds). Anchors follow the same scheme as scene_plan.json: {segment:i, at:f} = fraction f of the i-th speech segment (≥0.3s) in the scene, {afterCue, delay}, {beforeEnd}; plain numbers scale proportionally. Run: npm run ohm:analyze",
+  "scenes": [
+    {
+      "id": "scene1",
+      "name": "Water pipe analogy",
+      "start": 0.0,
+      "end": 13.0,
+      "spoken": "একটা পানির পাইপের কথা ভাবো। ট্যাংক যত উঁচুতে থাকবে, পানির চাপ তত বাড়বে, আর পাইপ দিয়ে পানিও ছুটবে তত জোরে। কিন্তু পাইপটা যদি মাঝখানে সরু করে দাও, তবে পানির গতি সাথে সাথেই কমে যাবে।",
+      "cues": {
+        "tankRise": { "baseline": 1.8, "anchor": { "segment": 2, "at": 0.0 } },
+        "pressureBadge": { "baseline": 4.0, "anchor": { "segment": 2, "at": 0.28 } },
+        "valveDescend": { "baseline": 7.5, "anchor": { "segment": 3, "at": 0.45 } },
+        "narrowBadge": { "baseline": 9.5, "anchor": { "segment": 4, "at": 0.12 } }
+      }
+    },
+    {
+      "id": "scene2",
+      "name": "Morph to the electric circuit",
+      "start": 13.0,
+      "end": 25.5,
+      "spoken": "ঠিক একই ঘটনা ঘটে বৈদ্যুতিক সার্কিটে। এখানে ব্যাটারির চাপ হলো ভোল্টেজ, তারের ভেতর দিয়ে ইলেকট্রনের স্রোত হলো কারেন্ট, আর এই চলার পথের বাধাকেই বলে রোধ বা রেজিস্ট্যান্স।",
+      "cues": {
+        "voltageBadge": { "baseline": 16.0, "anchor": { "segment": 1, "at": 0.25 } },
+        "currentBadge": { "baseline": 19.2, "anchor": { "segment": 1, "at": 0.48 } },
+        "resistanceBadge": { "baseline": 22.2, "anchor": { "segment": 1, "at": 0.735 } }
+      }
+    },
+    {
+      "id": "scene3",
+      "name": "Doubling voltage: coupled acceleration",
+      "start": 25.5,
+      "end": 39.0,
+      "spoken": "এবার দেখো, ব্যাটারির ভোল্টেজ যদি দ্বিগুণ করে দিই, ইলেকট্রনগুলো দ্বিগুণ গতিতে ছুটতে শুরু করবে। অ্যামিটারের কাঁটা দ্রুত উপরে উঠে যাবে, আর বাল্বটাও জ্বলে উঠবে আরও উজ্জ্বল হয়ে।",
+      "cues": {
+        "batterySnap": { "baseline": 27.5, "anchor": { "segment": 1, "at": 0.45 } },
+        "ammeterCallout": { "baseline": 32.5, "anchor": { "segment": 2, "at": 0.0 } },
+        "bulbCallout": { "baseline": 35.5, "anchor": { "segment": 3, "at": 0.1 } }
+      }
+    },
+    {
+      "id": "scene4",
+      "name": "Increasing resistance: thermal glow & slowdown",
+      "start": 39.0,
+      "end": 53.0,
+      "spoken": "কিন্তু এবার যদি সার্কিটে রোধ বাড়িয়ে দিই? চলার পথ যেন সরু হয়ে যাবে। রোধকটা গরম হয়ে লাল হয়ে উঠবে, ইলেকট্রনের গতি কমে যাবে। অ্যামিটারের কাঁটা নিচে নামবে, আর বাল্বের আলোও যাবে কমে।",
+      "cues": {
+        "slider": { "baseline": 41.0, "anchor": { "segment": 1, "at": 0.4 } },
+        "pinchGuides": { "baseline": 42.0, "anchor": { "segment": 2, "at": 0.0 } },
+        "hotBadge": { "baseline": 44.0, "anchor": { "segment": 3, "at": 0.3 } },
+        "slowdown": { "baseline": 46.0, "anchor": { "segment": 3, "at": 0.75 } },
+        "needleDrop": { "baseline": 48.5, "anchor": { "segment": 4, "at": 0.15 } },
+        "dimBulb": { "baseline": 50.5, "anchor": { "segment": 4, "at": 0.6 } }
+      }
+    },
+    {
+      "id": "scene5",
+      "name": "Ohm's law synthesis & live V–I graph",
+      "start": 53.0,
+      "end": 64.5,
+      "spoken": "ভোল্টেজ, কারেন্ট আর রোধের এই অদ্ভুত সম্পর্কটাই হলো ওহমের সূত্র। ভোল্টেজ বাড়লে কারেন্ট বাড়ে, আর রোধ বাড়লে কারেন্ট কমে। অর্থাৎ, ভি সমান আই গুণ আর।",
+      "cues": {
+        "splitEnd": { "baseline": 55.0, "anchor": { "segment": 1, "at": 0.35 } },
+        "graphDraw": { "baseline": 55.5, "anchor": { "afterCue": "splitEnd", "delay": 0.6 } },
+        "header": { "baseline": 56.5, "anchor": { "segment": 1, "at": 0.85 } },
+        "pillV": { "baseline": 57.0, "anchor": { "segment": 2, "at": 0.12 } },
+        "pillR": { "baseline": 58.8, "anchor": { "segment": 2, "at": 0.55 } },
+        "formula": { "baseline": 60.5, "anchor": { "segment": 3, "at": 0.15 } },
+        "sparkles": { "baseline": 62.0, "anchor": { "beforeEnd": 2.8 } }
+      }
+    }
+  ]
+}

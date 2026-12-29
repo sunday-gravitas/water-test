@@ -10,8 +10,14 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
-const FILE = path.join(ROOT, "out", "bapon_diffusion_1080p.mp4");
-const TIMING = JSON.parse(fs.readFileSync(path.join(ROOT, "src/data/timing.json"), "utf8"));
+// CLI: --file <mp4>  --timing <timing json>  (defaults = Warm Test #1)
+const argv = process.argv.slice(2);
+const arg = (name, fallback) => {
+  const i = argv.indexOf(`--${name}`);
+  return i >= 0 && argv[i + 1] !== undefined ? argv[i + 1] : fallback;
+};
+const FILE = path.resolve(ROOT, arg("file", "out/bapon_diffusion_1080p.mp4"));
+const TIMING = JSON.parse(fs.readFileSync(path.resolve(ROOT, arg("timing", "src/data/timing.json")), "utf8"));
 
 if (!fs.existsSync(FILE)) {
   console.error(`[verify_render] FAILED: ${path.relative(ROOT, FILE)} does not exist`);

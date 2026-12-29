@@ -1,6 +1,7 @@
 {
   "audioFile": "audio/warm_test_1.wav",
   "source": "public/audio/warm_test_1.wav",
+  "scenePlan": "src/data/scene_plan.json",
   "fps": 30,
   "width": 1920,
   "height": 1080,

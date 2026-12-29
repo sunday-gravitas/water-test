@@ -23,10 +23,18 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
-const AUDIO_REL = "public/audio/warm_test_1.wav";
-const AUDIO = path.join(ROOT, AUDIO_REL);
-const PLAN = path.join(ROOT, "src/data/scene_plan.json");
-const OUT = path.join(ROOT, "src/data/timing.json");
+
+// CLI: --audio <path>  --plan <scene plan json>  --out <timing json>  (defaults = Warm Test #1)
+const argv = process.argv.slice(2);
+const arg = (name, fallback) => {
+  const i = argv.indexOf(`--${name}`);
+  return i >= 0 && argv[i + 1] !== undefined ? argv[i + 1] : fallback;
+};
+const AUDIO_REL = arg("audio", "public/audio/warm_test_1.wav");
+const AUDIO = path.resolve(ROOT, AUDIO_REL);
+const PLAN = path.resolve(ROOT, arg("plan", "src/data/scene_plan.json"));
+const OUT = path.resolve(ROOT, arg("out", "src/data/timing.json"));
+const MIN_SEGMENT_SEC = 0.3; // shorter "speech segments" are breaths/clicks, not sentences
 
 const TAIL_PAD_SEC = 1.2;
 const SILENCE_NOISE = "-32dB";
@@ -88,7 +96,20 @@ if (pendingStart !== null) {
   const start = Math.max(0, pendingStart);
   silences.push({ start: r3(start), end: r3(durationSec), mid: r3((start + durationSec) / 2), duration: r3(durationSec - start) });
 }
-console.log(`[analyze_audio] ${AUDIO_REL}: duration=${durationSec.toFixed(3)}s  →  +${TAIL_PAD_SEC}s tail = ${totalDurationSec.toFixed(3)}s (${totalFrames} frames @ ${fps}fps)`);
+// silencedetect splits one pause when the level flickers around the threshold → merge back
+const mergedSilences = [];
+for (const s of silences) {
+  const last = mergedSilences[mergedSilences.length - 1];
+  if (last && s.start - last.end <= 0.05) {
+    last.end = s.end;
+    last.mid = r3((last.start + last.end) / 2);
+    last.duration = r3(last.end - last.start);
+  } else mergedSilences.push({ ...s });
+}
+silences.length = 0;
+silences.push(...mergedSilences);
+
+console.log(`[analyze_audio] ${path.relative(ROOT, AUDIO)}: duration=${durationSec.toFixed(3)}s  →  +${TAIL_PAD_SEC}s tail = ${totalDurationSec.toFixed(3)}s (${totalFrames} frames @ ${fps}fps)`);
 console.log(`[analyze_audio] detected ${silences.length} silence(s) (noise=${SILENCE_NOISE}, d>=${SILENCE_MIN_SEC}s):`);
 for (const s of silences) console.log(`    ${s.start.toFixed(2)}s → ${s.end.toFixed(2)}s  (mid ${s.mid.toFixed(2)}s, ${s.duration.toFixed(2)}s)`);
 
@@ -141,13 +162,15 @@ scenes.forEach((sc, i) => {
   }
   const speechEnd = Math.min(end, durationSec);
   if (speechEnd > cursor) segments.push({ start: cursor, end: speechEnd });
+  // drop breaths / clicks so they never shift the segment indices used by cue anchors
+  const usable = segments.filter((sg) => sg.end - sg.start >= MIN_SEGMENT_SEC);
 
   scenesOut[sc.id] = {
     name: sc.name,
     start: r3(start),
     end: r3(end),
     baseline: { start: baselineStart, end: r3(baselineEnd) },
-    segments: segments.map((sg) => ({ start: r3(sg.start), end: r3(sg.end) })),
+    segments: usable.map((sg) => ({ start: r3(sg.start), end: r3(sg.end) })),
     silences: inner.map((s) => ({ ...s })),
   };
 
@@ -164,8 +187,8 @@ scenes.forEach((sc, i) => {
     let value;
     let method;
     if (a.segment !== undefined) {
-      const sg = segments[a.segment - 1];
-      if (!sg) fail(`cue "${key}": scene ${sc.id} has no segment ${a.segment} (has ${segments.length})`);
+      const sg = usable[a.segment - 1];
+      if (!sg) fail(`cue "${key}": scene ${sc.id} has no segment ${a.segment} (has ${usable.length})`);
       value = sg.start + (sg.end - sg.start) * (a.at ?? 0);
       method = `segment ${a.segment} @ ${(a.at ?? 0)}`;
     } else if (a.silenceMid !== undefined) {
@@ -191,8 +214,9 @@ scenes.forEach((sc, i) => {
 cuesOut.end = r3(totalDurationSec);
 
 const timing = {
-  audioFile: AUDIO_REL.replace(/^public\//, ""),
-  source: AUDIO_REL,
+  audioFile: path.relative(ROOT, AUDIO).replace(/\\/g, "/").replace(/^public\//, ""),
+  source: path.relative(ROOT, AUDIO).replace(/\\/g, "/"),
+  scenePlan: path.relative(ROOT, PLAN).replace(/\\/g, "/"),
   fps,
   width: plan.width,
   height: plan.height,

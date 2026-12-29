@@ -12,7 +12,14 @@
     "render:video": "remotion render BaponVideo out/bapon_diffusion_1080p.mp4 --codec=h264 --pixel-format=yuv420p --crf=18 --audio-codec=aac --concurrency=2 --timeout=120000",
     "verify:render": "node scripts/verify_render.mjs",
     "upload:gdrive": "node scripts/upload_to_gdrive.mjs",
-    "pipeline": "npm run analyze:audio && npm run verify:frames && npm run render:video && npm run verify:render && npm run upload:gdrive"
+    "pipeline": "npm run analyze:audio && npm run verify:frames && npm run render:video && npm run verify:render && npm run upload:gdrive",
+    "ohm:download-audio": "node scripts/download_from_gdrive.mjs",
+    "ohm:analyze": "node scripts/analyze_audio.mjs --audio public/audio/ohm_audio.wav --plan src/data/ohm_scene_plan.json --out src/data/ohm_timing.json",
+    "ohm:verify": "node scripts/verify_keyframes_ohm.mjs",
+    "ohm:render": "remotion render OhmLawVideo out/ohm_law_1080p.mp4 --codec=h264 --pixel-format=yuv420p --crf=18 --audio-codec=aac --concurrency=2 --timeout=120000",
+    "ohm:verify-render": "node scripts/verify_render.mjs --file out/ohm_law_1080p.mp4 --timing src/data/ohm_timing.json",
+    "ohm:upload": "node scripts/upload_to_gdrive.mjs --file out/ohm_law_1080p.mp4 --name ohm_law_1080p.mp4",
+    "ohm:pipeline": "npm run ohm:download-audio && npm run ohm:analyze && npm run ohm:verify && npm run ohm:render && npm run ohm:verify-render && npm run ohm:upload"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.552",
