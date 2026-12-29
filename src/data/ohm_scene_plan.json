@@ -67,7 +67,7 @@
       "spoken": "ভোল্টেজ, কারেন্ট আর রোধের এই অদ্ভুত সম্পর্কটাই হলো ওহমের সূত্র। ভোল্টেজ বাড়লে কারেন্ট বাড়ে, আর রোধ বাড়লে কারেন্ট কমে। অর্থাৎ, ভি সমান আই গুণ আর।",
       "cues": {
         "splitEnd": { "baseline": 55.0, "anchor": { "segment": 1, "at": 0.35 } },
-        "graphDraw": { "baseline": 55.5, "anchor": { "afterCue": "splitEnd", "delay": 0.6 } },
+        "graphDraw": { "baseline": 55.5, "anchor": { "afterCue": "splitEnd", "delay": 0.1 } },
         "header": { "baseline": 56.5, "anchor": { "segment": 1, "at": 0.85 } },
         "pillV": { "baseline": 57.0, "anchor": { "segment": 2, "at": 0.12 } },
         "pillR": { "baseline": 58.8, "anchor": { "segment": 2, "at": 0.55 } },

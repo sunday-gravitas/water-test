@@ -19,7 +19,7 @@ const rayPath = (i: number): string => {
 const RAY_PATHS = Array.from({ length: RAYS }, (_, i) => rayPath(i));
 
 /** Screen-space, slowly rotating pastel sunburst behind the whole world. */
-export const BackgroundSunburst: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
+export const BackgroundSunburst: React.FC<{ frame: number; fps: number; opacity?: number }> = ({ frame, fps, opacity = 0.16 }) => {
   const angle = (frame / fps) * 0.4; // 0.4°/s — imperceptibly slow drift
   return (
     <svg
@@ -28,7 +28,7 @@ export const BackgroundSunburst: React.FC<{ frame: number; fps: number }> = ({ f
       viewBox="0 0 1920 1080"
       style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none" }}
     >
-      <g transform={`rotate(${angle.toFixed(3)} ${CX} ${CY})`} fill="#FDE68A" fillOpacity={0.16}>
+      <g transform={`rotate(${angle.toFixed(3)} ${CX} ${CY})`} fill="#FDE68A" fillOpacity={opacity}>
         {RAY_PATHS.map((d, i) => (
           <path key={i} d={d} />
         ))}
