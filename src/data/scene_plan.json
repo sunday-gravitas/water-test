@@ -1,0 +1,64 @@
+{
+  "title": "ব্যাপন (Diffusion): এক ফোঁটা নীল কালি পুরো গ্লাসে ছড়ায় কেন?",
+  "audioFile": "public/audio/warm_test_1.wav",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "tailPadSec": 1.2,
+  "_note": "Declarative scene metadata. 'start'/'end' are the baseline storyboard (seconds); scripts/analyze_audio.mjs snaps scene boundaries to detected silence midpoints, splits each scene into speech segments (sentence = speech between silences) and resolves each cue from its anchor: {segment:i, at:f} = fraction f of the i-th segment, {silenceMid:i} = midpoint of the i-th silence in the scene, {afterCue, delay}, {beforeEnd}; a plain number is scaled proportionally (baseline fallback). Result: src/data/timing.json.",
+  "scenes": [
+    {
+      "id": "scene1",
+      "name": "Perfume example",
+      "start": 0.0,
+      "end": 9.8,
+      "spoken": "ঘরের এক কোণায় পারফিউম স্প্রে করলে, কিছুক্ষণের মধ্যেই পুরো ঘর সুগন্ধে ভরে যায়। কখনো ভেবেছো, সুগন্ধটা নিজে নিজে এত দূর ছড়িয়ে পড়ে কীভাবে?",
+      "cues": {
+        "spray": { "baseline": 1.0, "anchor": { "segment": 1, "at": 0.4 } },
+        "perfumeBadge": { "baseline": 2.5, "anchor": { "segment": 1, "at": 0.78 } },
+        "questionBubble": { "baseline": 5.5, "anchor": { "segment": 2, "at": 0.3 } }
+      }
+    },
+    {
+      "id": "scene2",
+      "name": "Clear water glass & blue ink drop",
+      "start": 9.8,
+      "end": 21.5,
+      "spoken": "এবার এই স্বচ্ছ পানির গ্লাসটা দেখো। ড্রপার দিয়ে মাত্র এক ফোঁটা নীল কালি ফেললেই, কোনো চামচ দিয়ে নাড়া ছাড়াই নীল রঙ ধীরে ধীরে পুরো পানিতে মিশে যাচ্ছে।",
+      "cues": {
+        "dropperEnter": { "baseline": 12.5, "anchor": { "silenceMid": 1 } },
+        "dropHitsWater": { "baseline": 14.2, "anchor": { "segment": 2, "at": 0.44 } },
+        "spoonBadge": { "baseline": 16.2, "anchor": { "segment": 2, "at": 0.52 } },
+        "inkSpread": { "baseline": 16.5, "anchor": { "segment": 2, "at": 0.66 } }
+      }
+    },
+    {
+      "id": "scene3",
+      "name": "Microscopic zoom: high → low concentration",
+      "start": 21.5,
+      "end": 39.8,
+      "spoken": "চলো, গ্লাসের ভেতরে খুব কাছ থেকে দেখি। শুরুতে এক জায়গায় কালির অসংখ্য কণা গাদাগাদি করেছিল। একে বলে উচ্চ ঘনত্ব। কণাগুলো সবসময় ছোটাছুটি করে, আর ধাক্কা খেয়ে ফাঁকা জায়গার দিকে, অর্থাৎ নিম্ন ঘনত্বের দিকে ছড়িয়ে পড়ে।",
+      "cues": {
+        "zoomInEnd": { "baseline": 24.5, "anchor": { "segment": 3, "at": 0.0 } },
+        "highDensityBadge": { "baseline": 29.5, "anchor": { "silenceMid": 4 } },
+        "phase3B": { "baseline": 32.0, "anchor": { "segment": 6, "at": 0.0 } },
+        "lowDensityBadge": { "baseline": 36.5, "anchor": { "segment": 6, "at": 0.75 } }
+      }
+    },
+    {
+      "id": "scene4",
+      "name": "Definition & equilibrium wrap-up",
+      "start": 39.8,
+      "end": 51.0,
+      "spoken": "উচ্চ ঘনত্ব থেকে নিম্ন ঘনত্বে কণাগুলোর এই নিজে নিজে ছড়িয়ে পড়া প্রক্রিয়াকেই বলে ব্যাপন। আর যতক্ষণ না সব জায়গায় ঘনত্ব সমান হচ্ছে, এই ছড়িয়ে পড়া চলতেই থাকে।",
+      "cues": {
+        "zoomOutEnd": { "baseline": 42.5, "anchor": { "segment": 1, "at": 0.49 } },
+        "summaryCard": { "baseline": 43.0, "anchor": { "afterCue": "zoomOutEnd", "delay": 0.5 } },
+        "definitionHeader": { "baseline": 44.5, "anchor": { "segment": 1, "at": 0.9 } },
+        "flowDiagram": { "baseline": 45.6, "anchor": { "afterCue": "definitionHeader", "delay": 0.7 } },
+        "takeawayBanner": { "baseline": 46.8, "anchor": { "segment": 2, "at": 0.45 } },
+        "sparkles": { "baseline": 48.3, "anchor": { "beforeEnd": 3.0 } }
+      }
+    }
+  ]
+}

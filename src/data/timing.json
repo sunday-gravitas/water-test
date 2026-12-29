@@ -1,0 +1,293 @@
+{
+  "audioFile": "audio/warm_test_1.wav",
+  "source": "public/audio/warm_test_1.wav",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "durationSec": 47.73,
+  "tailPadSec": 1.2,
+  "totalDurationSec": 48.93,
+  "totalFrames": 1468,
+  "silenceDetection": {
+    "noise": "-32dB",
+    "minDurationSec": 0.35,
+    "snapToleranceSec": 3
+  },
+  "silences": [
+    {
+      "start": 5.191,
+      "end": 5.965,
+      "mid": 5.578,
+      "duration": 0.774
+    },
+    {
+      "start": 9.68,
+      "end": 10.222,
+      "mid": 9.951,
+      "duration": 0.542
+    },
+    {
+      "start": 12.104,
+      "end": 12.725,
+      "mid": 12.414,
+      "duration": 0.62
+    },
+    {
+      "start": 20.113,
+      "end": 20.999,
+      "mid": 20.556,
+      "duration": 0.886
+    },
+    {
+      "start": 21.255,
+      "end": 21.61,
+      "mid": 21.432,
+      "duration": 0.355
+    },
+    {
+      "start": 23.445,
+      "end": 24.212,
+      "mid": 23.828,
+      "duration": 0.767
+    },
+    {
+      "start": 27.414,
+      "end": 28.184,
+      "mid": 27.799,
+      "duration": 0.77
+    },
+    {
+      "start": 28.663,
+      "end": 29.023,
+      "mid": 28.843,
+      "duration": 0.36
+    },
+    {
+      "start": 29.681,
+      "end": 30.454,
+      "mid": 30.068,
+      "duration": 0.773
+    },
+    {
+      "start": 36.917,
+      "end": 37.816,
+      "mid": 37.366,
+      "duration": 0.898
+    },
+    {
+      "start": 42.898,
+      "end": 43.588,
+      "mid": 43.243,
+      "duration": 0.689
+    }
+  ],
+  "sceneBoundaries": [
+    {
+      "afterScene": "scene1",
+      "baseline": 9.8,
+      "snapped": 9.951,
+      "method": "silence-midpoint"
+    },
+    {
+      "afterScene": "scene2",
+      "baseline": 21.5,
+      "snapped": 20.556,
+      "method": "silence-midpoint"
+    },
+    {
+      "afterScene": "scene3",
+      "baseline": 39.8,
+      "snapped": 37.366,
+      "method": "silence-midpoint"
+    }
+  ],
+  "scenes": {
+    "scene1": {
+      "name": "Perfume example",
+      "start": 0,
+      "end": 9.951,
+      "baseline": {
+        "start": 0,
+        "end": 9.8
+      },
+      "segments": [
+        {
+          "start": 0,
+          "end": 5.191
+        },
+        {
+          "start": 5.965,
+          "end": 9.951
+        }
+      ],
+      "silences": [
+        {
+          "start": 5.191,
+          "end": 5.965,
+          "mid": 5.578,
+          "duration": 0.774
+        }
+      ]
+    },
+    "scene2": {
+      "name": "Clear water glass & blue ink drop",
+      "start": 9.951,
+      "end": 20.556,
+      "baseline": {
+        "start": 9.8,
+        "end": 21.5
+      },
+      "segments": [
+        {
+          "start": 9.951,
+          "end": 12.104
+        },
+        {
+          "start": 12.725,
+          "end": 20.556
+        }
+      ],
+      "silences": [
+        {
+          "start": 12.104,
+          "end": 12.725,
+          "mid": 12.414,
+          "duration": 0.62
+        }
+      ]
+    },
+    "scene3": {
+      "name": "Microscopic zoom: high → low concentration",
+      "start": 20.556,
+      "end": 37.366,
+      "baseline": {
+        "start": 21.5,
+        "end": 39.8
+      },
+      "segments": [
+        {
+          "start": 20.556,
+          "end": 21.255
+        },
+        {
+          "start": 21.61,
+          "end": 23.445
+        },
+        {
+          "start": 24.212,
+          "end": 27.414
+        },
+        {
+          "start": 28.184,
+          "end": 28.663
+        },
+        {
+          "start": 29.023,
+          "end": 29.681
+        },
+        {
+          "start": 30.454,
+          "end": 37.366
+        }
+      ],
+      "silences": [
+        {
+          "start": 21.255,
+          "end": 21.61,
+          "mid": 21.432,
+          "duration": 0.355
+        },
+        {
+          "start": 23.445,
+          "end": 24.212,
+          "mid": 23.828,
+          "duration": 0.767
+        },
+        {
+          "start": 27.414,
+          "end": 28.184,
+          "mid": 27.799,
+          "duration": 0.77
+        },
+        {
+          "start": 28.663,
+          "end": 29.023,
+          "mid": 28.843,
+          "duration": 0.36
+        },
+        {
+          "start": 29.681,
+          "end": 30.454,
+          "mid": 30.068,
+          "duration": 0.773
+        }
+      ]
+    },
+    "scene4": {
+      "name": "Definition & equilibrium wrap-up",
+      "start": 37.366,
+      "end": 48.93,
+      "baseline": {
+        "start": 39.8,
+        "end": 51
+      },
+      "segments": [
+        {
+          "start": 37.366,
+          "end": 42.898
+        },
+        {
+          "start": 43.588,
+          "end": 47.73
+        }
+      ],
+      "silences": [
+        {
+          "start": 42.898,
+          "end": 43.588,
+          "mid": 43.243,
+          "duration": 0.689
+        }
+      ]
+    }
+  },
+  "cues": {
+    "spray": 2.076,
+    "perfumeBadge": 4.049,
+    "questionBubble": 7.161,
+    "dropperEnter": 12.414,
+    "dropHitsWater": 16.171,
+    "spoonBadge": 16.797,
+    "inkSpread": 17.893,
+    "zoomInEnd": 24.212,
+    "highDensityBadge": 28.843,
+    "phase3B": 30.454,
+    "lowDensityBadge": 35.638,
+    "zoomOutEnd": 40.077,
+    "summaryCard": 40.577,
+    "definitionHeader": 42.345,
+    "flowDiagram": 43.045,
+    "takeawayBanner": 45.452,
+    "sparkles": 45.93,
+    "end": 48.93
+  },
+  "cueSources": {
+    "spray": "segment 1 @ 0.4",
+    "perfumeBadge": "segment 1 @ 0.78",
+    "questionBubble": "segment 2 @ 0.3",
+    "dropperEnter": "silence 1 midpoint",
+    "dropHitsWater": "segment 2 @ 0.44",
+    "spoonBadge": "segment 2 @ 0.52",
+    "inkSpread": "segment 2 @ 0.66",
+    "zoomInEnd": "segment 3 @ 0",
+    "highDensityBadge": "silence 4 midpoint",
+    "phase3B": "segment 6 @ 0",
+    "lowDensityBadge": "segment 6 @ 0.75",
+    "zoomOutEnd": "segment 1 @ 0.49",
+    "summaryCard": "after \"zoomOutEnd\" +0.5s",
+    "definitionHeader": "segment 1 @ 0.9",
+    "flowDiagram": "after \"definitionHeader\" +0.7s",
+    "takeawayBanner": "segment 2 @ 0.45",
+    "sparkles": "end − 3s"
+  }
+}
